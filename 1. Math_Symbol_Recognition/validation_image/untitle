@@ -1,0 +1,5 @@
+import os
+
+image_path = "my_alpha.jpg"
+true_label = os.path.basename(image_path).split('_')[1].split('.')[0]
+print(true_label)

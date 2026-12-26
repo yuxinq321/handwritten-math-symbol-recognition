@@ -1,7 +1,5 @@
 import os
-
-# Set the environment variable before importing Kaggle API
-os.environ['KAGGLE_CONFIG_DIR'] = r'C:\Users\10952\PycharmProjects\pythonProject\.kaggle'
+from pathlib import Path
 
 from kaggle.api.kaggle_api_extended import KaggleApi
 
@@ -11,7 +9,8 @@ api.authenticate()
 
 # Define the dataset identifier and download path
 dataset = 'xainano/handwrittenmathsymbols'
-download_path = 'datasets/handwritten_math_symbols'  # Specify your desired download directory
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+download_path = PROJECT_ROOT / "datasets" / "handwritten_math_symbols"
 
 # Create the directory if it doesn't exist
 if not os.path.exists(download_path):

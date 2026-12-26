@@ -1,15 +1,18 @@
 import os
 import shutil
 import random
+from pathlib import Path
 
 ##Set Paths and Parameters##
 
 # Path to the folder containing the 82 class folders
-data_dir = 'datasets/handwritten_math_symbols/extracted_images'
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATASET_ROOT = PROJECT_ROOT / "datasets"
+data_dir = DATASET_ROOT / "handwritten_math_symbols" / "extracted_images"
 
 # Paths for the new training and validation directories
-train_dir = 'datasets/train'
-val_dir = 'datasets/validation'
+train_dir = DATASET_ROOT / "train"
+val_dir = DATASET_ROOT / "validation"
 
 # Split ratio
 split_ratio = 0.8  # 80% for training, 20% for validation

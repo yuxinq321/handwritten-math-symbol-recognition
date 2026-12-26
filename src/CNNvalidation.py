@@ -2,11 +2,18 @@
 import torch
 import torch.nn.functional as F
 from torchvision import datasets, transforms
-from cnn_model_original import CNN  # Import your CNN model
+try:
+    from .cnn_model_original import CNN
+except ImportError:
+    from cnn_model_original import CNN
 from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
 import os
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATASET_ROOT = PROJECT_ROOT / "datasets"
 
 # Define a function to load your validation data
 def get_validation_data(batch_size):
@@ -19,7 +26,7 @@ def get_validation_data(batch_size):
     ])
 
     # Load validation data
-    validation_data = datasets.ImageFolder(root='datasets/validation', transform=transform)
+    validation_data = datasets.ImageFolder(root=str(DATASET_ROOT / "validation"), transform=transform)
     validation_data_loader = torch.utils.data.DataLoader(
         validation_data,
         batch_size=batch_size,
@@ -67,7 +74,8 @@ if __name__ == '__main__':
     network = CNN(lr=lr, batch_size=batch_size)
 
     # Load the trained model weights
-    network.load_state_dict(torch.load("CNN-weights-1.pt", map_location=network.device))
+    weights_path = PROJECT_ROOT / "models" / "CNN-weights-1.pt"
+    network.load_state_dict(torch.load(weights_path, map_location=network.device))
 
     # Prepare the validation data with your handwritten symbols
     network.test_data_loader, class_labels = get_validation_data(batch_size)
@@ -81,7 +89,7 @@ if __name__ == '__main__':
     total_predictions = 0
 
     # Provide the path to your handwritten image
-    image_folder = 'validation_image'  # Folder containing your 15 images
+    image_folder = PROJECT_ROOT / "validation_image"
     image_files = [os.path.join(image_folder, img) for img in os.listdir(image_folder) if
                    img.endswith(('.png', '.jpg', '.jpeg'))]
 

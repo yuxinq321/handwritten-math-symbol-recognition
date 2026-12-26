@@ -6,6 +6,10 @@ from torchvision import datasets, transforms
 import numpy as np
 import matplotlib.pyplot as plt
 import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATASET_ROOT = PROJECT_ROOT / "datasets"
 
 class CNN(nn.Module):
     def __init__(self, lr=0.001, batch_size=128, num_classes=None):
@@ -105,7 +109,7 @@ class CNN(nn.Module):
         ])
 
         # Load training data
-        train_data = datasets.ImageFolder(root='datasets/train', transform=transform)
+        train_data = datasets.ImageFolder(root=str(DATASET_ROOT / "train"), transform=transform)
         self.train_data_loader = torch.utils.data.DataLoader(
             train_data,
             batch_size=self.batch_size,
@@ -114,7 +118,7 @@ class CNN(nn.Module):
         )
 
         # Load test data
-        test_data = datasets.ImageFolder(root='datasets/validation', transform=transform)
+        test_data = datasets.ImageFolder(root=str(DATASET_ROOT / "validation"), transform=transform)
         self.test_data_loader = torch.utils.data.DataLoader(
             test_data,
             batch_size=self.batch_size,
@@ -175,7 +179,7 @@ if __name__ == '__main__':
     network = CNN(lr=0.001, batch_size=128)
     network._train(epochs=10)
     end = time.time()
-    torch.save(network.state_dict(), "CNN-weights-1.pt")
+    torch.save(network.state_dict(), str(PROJECT_ROOT / "models" / "CNN-weights-1.pt"))
     plt.plot(network.loss_history)
     plt.title('Training Loss')
     plt.xlabel('Epoch')

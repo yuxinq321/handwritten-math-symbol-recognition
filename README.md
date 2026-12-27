@@ -13,7 +13,6 @@
 - [Model Architecture](#model-architecture)
 - [Model Training](#model-training)
 - [Model Evaluation](#model-evaluation)
-- [Limitations and Future Improvements](#limitations-and-future-improvements)
 - [Repository Structure](#repository-structure)
 - [Technologies](#technologies)
 
@@ -165,20 +164,7 @@ The original custom-image evaluation used 15 images with the original sample lab
 
 The 80% result is presented as an originally recorded historical result.
 
-## Limitations and Future Improvements
-
-A subsequent audit of the archived dataset found substantial exact-image overlap between training and validation sets. This weakens confidence in validation reliability because duplicated examples can leak between splits. The audit does not assume that the original training run used exactly the same archived split.
-
-The custom handwritten evaluation is also limited to 15 samples, and the reproduction details for its exact label and prediction records are not fully preserved.
-
-Future improvements:
-
-- Dataset deduplication
-- Leakage-free dataset splitting
-- Data augmentation
-- Independent handwritten sample evaluation
-- Confusion matrices and class-level performance metrics
-- Hyperparameter tuning
+"The archived training and validation sets contain substantial image overlap, and evaluation on custom handwriting was limited to 15 samples."
 
 ## Repository Structure
 

@@ -164,7 +164,7 @@ The original custom-image evaluation used 15 images with the original sample lab
 
 The 80% result is presented as an originally recorded historical result.
 
-"The archived training and validation sets contain substantial image overlap, and evaluation on custom handwriting was limited to 15 samples."
+The archived training and validation sets contain substantial image overlap, and evaluation on custom handwriting was limited to 15 samples.
 
 ## Repository Structure
 

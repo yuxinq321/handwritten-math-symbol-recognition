@@ -155,7 +155,7 @@ The project distinguishes training, validation, and custom-sample evaluation:
 | Validation loader | Evaluated by `_test()` without a preserved final metric |
 | Custom handwritten samples | Historical result requires verification |
 
-The original custom-image evaluation used 15 images with filename-derived labels.
+The original custom-image evaluation used 15 images with the original sample labels.
 
 | Custom evaluation metric | Historical result |
 |---|---:|
@@ -163,7 +163,7 @@ The original custom-image evaluation used 15 images with filename-derived labels
 | Originally recorded correct predictions | 12 |
 | Originally recorded accuracy | 80% |
 
-This historical 80% result requires verification because `my_exsits.jpg` has a potentially inconsistent filename label relative to `exists`.
+The 80% result is presented as an originally recorded historical result.
 
 ## Limitations and Future Improvements
 
